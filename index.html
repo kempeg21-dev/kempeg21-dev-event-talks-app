@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2026</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        #app {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #category-search {
+            width: 50%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .schedule {
+            border-left: 2px solid #ddd;
+            padding-left: 20px;
+        }
+        .schedule-item {
+            margin-bottom: 20px;
+        }
+        .time {
+            font-weight: bold;
+            color: #333;
+        }
+        .talk-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+        .talk-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 0;
+        }
+        .speakers {
+            font-style: italic;
+            color: #555;
+        }
+        .categories {
+            margin-top: 10px;
+        }
+        .category {
+            display: inline-block;
+            background-color: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+        .description {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>Tech Talks 2026</h1>
+        <div class="search-container">
+            <input type="text" id="category-search" placeholder="Search by category...">
+        </div>
+        <div id="schedule-container" class="schedule"></div>
+    </div>
+
+    <script>
+        const talks = [
+            {
+                title: "The Future of JavaScript",
+                speakers: ["Jane Doe"],
+                categories: ["JavaScript", "WebDev", "Future"],
+                description: "An in-depth look at the upcoming features in JavaScript and how they will shape the future of web development."
+            },
+            {
+                title: "Building Scalable APIs with Node.js",
+                speakers: ["John Smith", "Peter Jones"],
+                categories: ["Node.js", "API", "Backend"],
+                description: "Learn how to build robust and scalable APIs using Node.js, Express, and other modern technologies."
+            },
+            {
+                title: "Introduction to Machine Learning",
+                speakers: ["Alice Johnson"],
+                categories: ["Machine Learning", "AI", "Python"],
+                description: "A beginner-friendly introduction to the world of Machine Learning. No prior experience required!"
+            },
+            {
+                title: "CSS Grid and Flexbox: A Deep Dive",
+                speakers: ["Emily White"],
+                categories: ["CSS", "Frontend", "WebDev"],
+                description: "Master the power of CSS Grid and Flexbox to create complex and responsive layouts with ease."
+            },
+            {
+                title: "The Rise of Serverless Architectures",
+                speakers: ["Michael Brown"],
+                categories: ["Serverless", "Cloud", "Architecture"],
+                description: "Explore the benefits and challenges of serverless computing and learn how to build your first serverless application."
+            },
+            {
+                title: "Cybersecurity in the Modern Age",
+                speakers: ["David Green", "Sarah Black"],
+                categories: ["Cybersecurity", "Security"],
+                description: "A comprehensive overview of the latest threats in cybersecurity and how to protect yourself and your organization."
+            }
+        ];
+
+        const schedule = [
+            { time: "10:00 AM - 11:00 AM", talkIndex: 0 },
+            { time: "11:10 AM - 12:10 PM", talkIndex: 1 },
+            { time: "12:20 PM - 1:20 PM", talkIndex: 2 },
+            { time: "1:20 PM - 2:20 PM", title: "Lunch Break" },
+            { time: "2:30 PM - 3:30 PM", talkIndex: 3 },
+            { time: "3:40 PM - 4:40 PM", talkIndex: 4 },
+            { time: "4:50 PM - 5:50 PM", talkIndex: 5 }
+        ];
+
+        const scheduleContainer = document.getElementById('schedule-container');
+        const searchInput = document.getElementById('category-search');
+
+        function renderSchedule(filteredTalks) {
+            scheduleContainer.innerHTML = '';
+            const talksToRender = filteredTalks || talks;
+
+            schedule.forEach(item => {
+                const scheduleItem = document.createElement('div');
+                scheduleItem.classList.add('schedule-item');
+
+                const timeElement = document.createElement('div');
+                timeElement.classList.add('time');
+                timeElement.textContent = item.time;
+                scheduleItem.appendChild(timeElement);
+
+                if (item.title) {
+                    const titleElement = document.createElement('h3');
+                    titleElement.textContent = item.title;
+                    scheduleItem.appendChild(titleElement);
+                } else if (item.talkIndex !== undefined) {
+                    const talk = talks[item.talkIndex];
+                    if (talksToRender.includes(talk)) {
+                        const talkCard = document.createElement('div');
+                        talkCard.classList.add('talk-card');
+
+                        const titleElement = document.createElement('h3');
+                        titleElement.classList.add('talk-title');
+                        titleElement.textContent = talk.title;
+                        talkCard.appendChild(titleElement);
+
+                        const speakersElement = document.createElement('div');
+                        speakersElement.classList.add('speakers');
+                        speakersElement.textContent = `By: ${talk.speakers.join(', ')}`;
+                        talkCard.appendChild(speakersElement);
+
+                        const categoriesElement = document.createElement('div');
+                        categoriesElement.classList.add('categories');
+                        talk.categories.forEach(cat => {
+                            const categoryElement = document.createElement('span');
+                            categoryElement.classList.add('category');
+                            categoryElement.textContent = cat;
+                            categoriesElement.appendChild(categoryElement);
+                        });
+                        talkCard.appendChild(categoriesElement);
+
+                        const descriptionElement = document.createElement('p');
+                        descriptionElement.classList.add('description');
+                        descriptionElement.textContent = talk.description;
+                        talkCard.appendChild(descriptionElement);
+
+                        scheduleItem.appendChild(talkCard);
+                    }
+                }
+                scheduleContainer.appendChild(scheduleItem);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            if (searchTerm === '') {
+                renderSchedule(talks);
+                return;
+            }
+            const filteredTalks = talks.filter(talk =>
+                talk.categories.some(cat => cat.toLowerCase().includes(searchTerm))
+            );
+            renderSchedule(filteredTalks);
+        });
+
+        renderSchedule(talks);
+    </script>
+</body>
+</html>
