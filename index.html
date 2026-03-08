@@ -3,207 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Talks 2026</title>
+    <title>Tech Talks Today</title>
     <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --font-color: #343a40;
+            --card-bg-color: #ffffff;
+            --card-border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
         body {
-            font-family: sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             margin: 0;
-            padding: 20px;
-            background-color: #f4f4f4;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--font-color);
         }
-        #app {
-            max-width: 800px;
+
+        .container {
+            max-width: 960px;
             margin: 0 auto;
-            background-color: #fff;
             padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        h1, h2 {
+
+        header {
             text-align: center;
+            margin-bottom: 40px;
         }
+
+        header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.25em;
+        }
+
         .search-container {
-            text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
         }
-        #category-search {
-            width: 50%;
-            padding: 8px;
-            border-radius: 4px;
-            border: 1px solid #ddd;
+
+        #search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 15px;
+            border: 1px solid var(--card-border-color);
+            border-radius: 25px;
+            font-size: 16px;
+            transition: box-shadow 0.2s ease-in-out;
         }
-        .schedule {
-            border-left: 2px solid #ddd;
-            padding-left: 20px;
+
+        #search-box:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
         }
+
         .schedule-item {
+            background-color: var(--card-bg-color);
+            border: 1px solid var(--card-border-color);
+            border-radius: 8px;
+            padding: 20px;
             margin-bottom: 20px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .time {
+
+        .schedule-item.talk:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px var(--shadow-color);
+        }
+
+        .schedule-item.hidden {
+            display: none;
+        }
+        
+        .item-time {
             font-weight: bold;
-            color: #333;
+            color: var(--primary-color);
+            margin-bottom: 15px;
         }
-        .talk-card {
-            background-color: #f9f9f9;
-            padding: 15px;
-            border-radius: 5px;
-            border: 1px solid #eee;
-        }
-        .talk-title {
-            font-size: 1.2em;
-            font-weight: bold;
+
+        .item-title {
+            font-size: 1.5em;
             margin-top: 0;
+            margin-bottom: 10px;
         }
-        .speakers {
+        
+        .item-speakers {
             font-style: italic;
-            color: #555;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
         }
-        .categories {
-            margin-top: 10px;
+
+        .item-categories {
+            margin-top: 15px;
         }
-        .category {
+
+        .category-tag {
             display: inline-block;
-            background-color: #e0e0e0;
+            background-color: #e9ecef;
+            color: var(--secondary-color);
             padding: 5px 10px;
             border-radius: 15px;
-            font-size: 0.9em;
+            font-size: 0.8em;
             margin-right: 5px;
         }
-        .description {
-            margin-top: 10px;
+        
+        .break-item {
+            text-align: center;
+            font-size: 1.2em;
+            color: var(--secondary-color);
         }
     </style>
 </head>
 <body>
-    <div id="app">
-        <h1>Tech Talks 2026</h1>
+
+    <div class="container">
+        <header>
+            <h1>Tech Talks Today</h1>
+            <p>A one-day virtual conference for the builders of tomorrow.</p>
+        </header>
+
         <div class="search-container">
-            <input type="text" id="category-search" placeholder="Search by category...">
+            <input type="text" id="search-box" placeholder="Search by category (e.g., AI, Rust)...">
         </div>
-        <div id="schedule-container" class="schedule"></div>
+
+        <main id="schedule-container"></main>
     </div>
 
     <script>
         const talks = [
             {
-                title: "The Future of JavaScript",
-                speakers: ["Jane Doe"],
-                categories: ["JavaScript", "WebDev", "Future"],
-                description: "An in-depth look at the upcoming features in JavaScript and how they will shape the future of web development."
+                title: "The Future of AI: Beyond Transformers",
+                speakers: ["Dr. Evelyn Reed"],
+                categories: ["AI", "Machine Learning", "Neural Networks"],
+                duration: 60,
+                description: "Explore the next generation of artificial intelligence architectures that are poised to supersede the transformer model. This talk covers emerging concepts and their potential impact."
             },
             {
-                title: "Building Scalable APIs with Node.js",
-                speakers: ["John Smith", "Peter Jones"],
-                categories: ["Node.js", "API", "Backend"],
-                description: "Learn how to build robust and scalable APIs using Node.js, Express, and other modern technologies."
+                title: "Building Scalable Systems with Micro-Frontends",
+                speakers: ["Marcus Holloway", "Lena Romanova"],
+                categories: ["Web Development", "Architecture", "Frontend"],
+                duration: 60,
+                description: "Learn how to break down your monolithic frontend into manageable, independently deployable micro-frontends to increase scalability and team autonomy."
             },
             {
-                title: "Introduction to Machine Learning",
-                speakers: ["Alice Johnson"],
-                categories: ["Machine Learning", "AI", "Python"],
-                description: "A beginner-friendly introduction to the world of Machine Learning. No prior experience required!"
+                title: "Quantum Computing: From Theory to Reality",
+                speakers: ["Dr. Kenji Tanaka"],
+                categories: ["Quantum Computing", "Physics", "Future Tech"],
+                duration: 60,
+                description: "This session demystifies quantum computing, explaining the core principles and showcasing the current state of hardware and real-world applications."
             },
             {
-                title: "CSS Grid and Flexbox: A Deep Dive",
-                speakers: ["Emily White"],
-                categories: ["CSS", "Frontend", "WebDev"],
-                description: "Master the power of CSS Grid and Flexbox to create complex and responsive layouts with ease."
+                title: "The Rise of Rust in Web Development",
+                speakers: ["Anya Sharma"],
+                categories: ["Rust", "WebAssembly", "Backend"],
+                duration: 60,
+                description: "Discover why Rust is gaining popularity for building fast, reliable, and secure web services and how WebAssembly is bringing its power to the browser."
             },
             {
-                title: "The Rise of Serverless Architectures",
-                speakers: ["Michael Brown"],
-                categories: ["Serverless", "Cloud", "Architecture"],
-                description: "Explore the benefits and challenges of serverless computing and learn how to build your first serverless application."
+                title: "Securing the Cloud: A Deep Dive into DevSecOps",
+                speakers: ["David Chen", "Maria Garcia"],
+                categories: ["Security", "DevOps", "Cloud"],
+                duration: 60,
+                description: "Integrate security seamlessly into your development lifecycle. This talk provides practical DevSecOps strategies for modern cloud-native applications."
             },
             {
-                title: "Cybersecurity in the Modern Age",
-                speakers: ["David Green", "Sarah Black"],
-                categories: ["Cybersecurity", "Security"],
-                description: "A comprehensive overview of the latest threats in cybersecurity and how to protect yourself and your organization."
+                title: "Designing for Accessibility: A Guide for Modern Developers",
+                speakers: ["Samuel Jones"],
+                categories: ["Accessibility", "UX", "Web Development"],
+                duration: 60,
+                description: "Learn how to build inclusive web experiences that are usable by everyone. This guide covers essential accessibility principles, tools, and testing techniques."
             }
         ];
 
-        const schedule = [
-            { time: "10:00 AM - 11:00 AM", talkIndex: 0 },
-            { time: "11:10 AM - 12:10 PM", talkIndex: 1 },
-            { time: "12:20 PM - 1:20 PM", talkIndex: 2 },
-            { time: "1:20 PM - 2:20 PM", title: "Lunch Break" },
-            { time: "2:30 PM - 3:30 PM", talkIndex: 3 },
-            { time: "3:40 PM - 4:40 PM", talkIndex: 4 },
-            { time: "4:50 PM - 5:50 PM", talkIndex: 5 }
-        ];
+        function generateSchedule() {
+            const container = document.getElementById('schedule-container');
+            const startTime = new Date();
+            startTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
 
-        const scheduleContainer = document.getElementById('schedule-container');
-        const searchInput = document.getElementById('category-search');
+            const formatTime = (date) => date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-        function renderSchedule(filteredTalks) {
-            scheduleContainer.innerHTML = '';
-            const talksToRender = filteredTalks || talks;
+            let talkIndex = 0;
 
-            schedule.forEach(item => {
-                const scheduleItem = document.createElement('div');
-                scheduleItem.classList.add('schedule-item');
+            const addTimeSlot = (duration) => {
+                const endTime = new Date(startTime.getTime() + duration * 60000);
+                const timeString = `${formatTime(startTime)} - ${formatTime(endTime)}`;
+                startTime.setTime(endTime.getTime());
+                return timeString;
+            };
+            
+            // Generate 3 talks, a lunch break, then 3 more talks
+            for (let i = 0; i < 7; i++) {
+                if (i === 3) {
+                     // Lunch Break
+                    const timeString = addTimeSlot(60);
+                    const breakEl = document.createElement('div');
+                    breakEl.className = 'schedule-item break-item';
+                    breakEl.innerHTML = `
+                        <div class="item-time">${timeString}</div>
+                        <strong>Lunch Break</strong>
+                    `;
+                    container.appendChild(breakEl);
+                } else {
+                    const talk = talks[talkIndex];
+                    if (!talk) continue;
+                    
+                    const timeString = addTimeSlot(talk.duration);
+                    
+                    const talkEl = document.createElement('div');
+                    talkEl.className = 'schedule-item talk';
+                    talkEl.innerHTML = `
+                        <div class="item-time">${timeString}</div>
+                        <h2 class="item-title">${talk.title}</h2>
+                        <div class="item-speakers">${talk.speakers.join(', ')}</div>
+                        <p>${talk.description}</p>
+                        <div class="item-categories">
+                            ${talk.categories.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                        </div>
+                    `;
+                    container.appendChild(talkEl);
 
-                const timeElement = document.createElement('div');
-                timeElement.classList.add('time');
-                timeElement.textContent = item.time;
-                scheduleItem.appendChild(timeElement);
-
-                if (item.title) {
-                    const titleElement = document.createElement('h3');
-                    titleElement.textContent = item.title;
-                    scheduleItem.appendChild(titleElement);
-                } else if (item.talkIndex !== undefined) {
-                    const talk = talks[item.talkIndex];
-                    if (talksToRender.includes(talk)) {
-                        const talkCard = document.createElement('div');
-                        talkCard.classList.add('talk-card');
-
-                        const titleElement = document.createElement('h3');
-                        titleElement.classList.add('talk-title');
-                        titleElement.textContent = talk.title;
-                        talkCard.appendChild(titleElement);
-
-                        const speakersElement = document.createElement('div');
-                        speakersElement.classList.add('speakers');
-                        speakersElement.textContent = `By: ${talk.speakers.join(', ')}`;
-                        talkCard.appendChild(speakersElement);
-
-                        const categoriesElement = document.createElement('div');
-                        categoriesElement.classList.add('categories');
-                        talk.categories.forEach(cat => {
-                            const categoryElement = document.createElement('span');
-                            categoryElement.classList.add('category');
-                            categoryElement.textContent = cat;
-                            categoriesElement.appendChild(categoryElement);
-                        });
-                        talkCard.appendChild(categoriesElement);
-
-                        const descriptionElement = document.createElement('p');
-                        descriptionElement.classList.add('description');
-                        descriptionElement.textContent = talk.description;
-                        talkCard.appendChild(descriptionElement);
-
-                        scheduleItem.appendChild(talkCard);
+                    // Add transition if it's not the last talk
+                    if (talkIndex < talks.length - 1 && i !== 2) {
+                        const transitionTimeString = addTimeSlot(10);
+                        const transitionEl = document.createElement('div');
+                        transitionEl.className = 'schedule-item break-item';
+                        transitionEl.innerHTML = `
+                             <div class="item-time">${transitionTimeString}</div>
+                             <em>Transition</em>
+                        `;
+                        container.appendChild(transitionEl);
                     }
+                    talkIndex++;
                 }
-                scheduleContainer.appendChild(scheduleItem);
+            }
+        }
+
+        function filterTalks() {
+            const query = document.getElementById('search-box').value.toLowerCase().trim();
+            const talkElements = document.querySelectorAll('.talk');
+
+            talkElements.forEach(talkEl => {
+                const categoriesText = Array.from(talkEl.querySelectorAll('.category-tag'))
+                                           .map(tag => tag.textContent.toLowerCase())
+                                           .join(' ');
+                
+                if (categoriesText.includes(query)) {
+                    talkEl.classList.remove('hidden');
+                } else {
+                    talkEl.classList.add('hidden');
+                }
             });
         }
 
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            if (searchTerm === '') {
-                renderSchedule(talks);
-                return;
-            }
-            const filteredTalks = talks.filter(talk =>
-                talk.categories.some(cat => cat.toLowerCase().includes(searchTerm))
-            );
-            renderSchedule(filteredTalks);
+        document.addEventListener('DOMContentLoaded', () => {
+            generateSchedule();
+            document.getElementById('search-box').addEventListener('keyup', filterTalks);
         });
 
-        renderSchedule(talks);
     </script>
 </body>
 </html>
